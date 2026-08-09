@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script>
+    (function () {
+      try {
+        if (!localStorage.getItem('redue_theme_stripe_v1')) { localStorage.setItem('theme', 'light'); localStorage.setItem('redue_theme', 'light'); localStorage.setItem('rd-theme', 'light'); localStorage.setItem('redue_theme_stripe_v1', '1'); }
+        var saved = localStorage.getItem('theme') || localStorage.getItem('redue_theme') || localStorage.getItem('rd-theme') || 'light';
+        var isDark = saved === 'dark';
+        var r = document.documentElement;
+        r.classList.toggle('dark', isDark);
+        r.classList.toggle('dark-mode', isDark);
+        r.classList.toggle('light-mode', !isDark);
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>문의 목록 — REDUE Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body" data-page="admin-inquiries">
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a href="/admin/inquiries" class="admin-brand">REDUE <span>Inquiries</span></a>
+      <div class="admin-header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="테마 변경">
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <span id="admin-unread-badge" class="admin-unread-badge" hidden>미확인 0</span>
+        <button type="button" id="admin-logout-btn" class="btn-batch">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-page-head">
+      <div>
+        <h1>고객 문의 목록</h1>
+        <p>접수된 문의를 최신순으로 확인하고 상세 내용을 열람합니다.</p>
+      </div>
+      <div class="admin-filter-bar">
+        <label class="admin-filter">
+          <span>열람상태</span>
+          <select id="inquiry-status-filter" aria-label="열람상태 필터">
+            <option value="all">전체</option>
+            <option value="UNREAD">미확인</option>
+            <option value="READ">확인 완료</option>
+          </select>
+        </label>
+        <p class="admin-result-count" id="inquiry-result-count">전체 0건</p>
+      </div>
+    </div>
+
+    <div id="inquiry-list" class="admin-table-wrap">
+      <div class="loading-spinner">불러오는 중...</div>
+    </div>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

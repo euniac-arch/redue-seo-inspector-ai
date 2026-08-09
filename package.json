@@ -1,0 +1,43 @@
+{
+  "name": "redue-seo-inspector-ai",
+  "version": "1.0.0",
+  "description": "REDUE SEO Inspector AI - AI SEO Operating System",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node -e \"require('./src/db/init.js'); console.log('Database initialized.');\"",
+    "test:integration": "node scripts/integration-test.js",
+    "playwright:install": "playwright install chromium",
+    "postinstall": "playwright install chromium",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.116.0",
+    "adm-zip": "^0.6.0",
+    "axios": "^1.8.4",
+    "basic-ftp": "^6.2.0",
+    "better-sqlite3": "^12.1.0",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "diff": "^7.0.0",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^5.0.9",
+    "iconv-lite": "^0.7.3",
+    "multer": "^1.4.5-lts.2",
+    "nodemailer": "^9.0.5",
+    "openai": "^7.4.0",
+    "playwright": "^1.51.1",
+    "pptxgenjs": "^4.0.1",
+    "ssh2-sftp-client": "^12.1.1"
+  }
+}

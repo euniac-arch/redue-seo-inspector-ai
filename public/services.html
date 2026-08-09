@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script>
+    (function () {
+      try {
+        if (!localStorage.getItem('redue_theme_stripe_v1')) { localStorage.setItem('theme', 'light'); localStorage.setItem('redue_theme', 'light'); localStorage.setItem('rd-theme', 'light'); localStorage.setItem('redue_theme_stripe_v1', '1'); }
+        var saved = localStorage.getItem('theme') || localStorage.getItem('redue_theme') || localStorage.getItem('rd-theme') || 'light';
+        var isDark = saved === 'dark';
+        var r = document.documentElement;
+        r.classList.toggle('dark', isDark);
+        r.classList.toggle('dark-mode', isDark);
+        r.classList.toggle('light-mode', !isDark);
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDUE AI SEO & GEO — 핵심기술</title>
+  <meta name="description" content="구글·네이버 SEO 상위 노출, ChatGPT·Gemini GEO 최적화, Schema.org 구조화 데이터 시맨틱 설계 전문 REDUE AI SEO & GEO 핵심기술" />
+  <meta property="og:title" content="REDUE AI SEO & GEO — 핵심기술" />
+  <meta property="og:description" content="구글·네이버 SEO 상위 노출, ChatGPT·Gemini GEO 최적화, Schema.org 구조화 데이터 시맨틱 설계 전문 REDUE AI SEO & GEO 핵심기술" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="services">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo rd-brand-logo" aria-label="REDUE AI SEO & GEO"><span class="rd-brand-name">REDUE</span> <span class="rd-brand-accent">AI SEO &amp; <span class="rd-brand-geo">GEO<span class="schema-badge" aria-hidden="true">SCHEMA</span></span></span></a>
+      <nav class="nav-menu" aria-label="주메뉴">
+        <a href="/#diagnose">진단하기</a>
+        <a href="/about-seo-geo">소개</a>
+        <a href="/services" class="active">핵심기술</a>
+        <a href="/portfolio">포트폴리오</a>
+        <a href="/project.html">프로젝트</a>
+        <a href="/#contact">문의하기</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="테마 변경">
+          <span class="icon-sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span class="icon-moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+        <span id="api-status" class="status-badge">API 확인 중...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="svc-page">
+    <div class="svc-bg" aria-hidden="true">
+      <div class="svc-bg-grid"></div>
+      <div class="svc-bg-glow svc-bg-glow--a"></div>
+      <div class="svc-bg-glow svc-bg-glow--b"></div>
+    </div>
+
+    <section class="svc-hero">
+      <div class="container">
+        <a href="/#services" class="guide-back">← 메인 핵심기술로 돌아가기</a>
+        <p class="landing-eyebrow">핵심기술 · 기술 명세서 · 상세 가이드</p>
+        <h1 class="svc-hero-title">SEO · GEO · 스키마 8대 핵심 기술</h1>
+        <p class="svc-hero-lead">
+          메인에 소개된 6대 핵심 기술을 그대로 수록하고, E-E-A-T와 Core Web Vitals 정밀 튜닝까지 확장한
+          전체 기술 명세서입니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="svc-pillars" aria-label="8대 핵심 기술">
+      <div class="container svc-pillar-list">
+
+        <article class="svc-pillar" id="pillar-01">
+          <div class="svc-pillar-head">
+            <span class="svc-pillar-num">01</span>
+            <div>
+              <h2>스키마 마크업(JSON-LD) 시맨틱 설계</h2>
+              <p>검색엔진과 AI에 데이터의 의미와 관계를 명확히 라벨링하는 고도화된 구조화 데이터를 주입합니다.</p>
+            </div>
+            <span class="svc-impact">AI 이해도 · 리치결과 극대화</span>
+          </div>
+          <ul class="svc-bullets">
+            <li>Schema.org 표준 JSON-LD 구조 설계</li>
+            <li>Article, Product, Organization, FAQ 정밀 적용</li>
+            <li>Google Rich Results Test 100% 오류 검증</li>
+          </ul>
+          <div class="svc-code-block">
+            <div class="svc-code-label">Organization &amp; FAQ JSON-LD 표준 스니펫</div>
+            <pre><code>{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "REDUE",
+      "url": "https://example.com",
+      "logo": "https://example.com/logo.png"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "SEO와 GEO의 차이는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SEO는 검색엔진 최적화, GEO는 생성형 AI 검색 최적화입니다."
+        }
+      }]
+    }
+  ]
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="svc-pillar" id="pillar-02">
+          <div class="svc-pillar-head">
+            <span class="svc-pillar-num">02</span>
+            <div>
+              <h2>GEO(AI 검색) &amp; AEO 엔진 최적화</h2>
+              <p>ChatGPT, Perplexity, Gemini 등 AI 검색엔진이 콘텐츠를 정확히 인용하고 추천하도록 대응합니다.</p>
+            </div>
+            <span class="svc-impact">AI 추천율 극대화</span>
+          </div>
+          <ul class="svc-bullets">
+            <li>AI LLM 해석용 시맨틱 텍스트 구조화</li>
+            <li>데이터 엔티티(Entity) 간 맥락 및 관계 형성</li>
+            <li>생성형 검색 엔진(GEO/AEO) 인용 확률 극대화</li>
+          </ul>
+          <div class="svc-extra">
+            <h3>인용 친화형 Q&amp;A · 엔티티 구조 가이드</h3>
+            <ul>
+              <li>질문-답변 블록을 명확한 헤딩과 짧은 단락으로 분리</li>
+              <li>브랜드·서비스·지역 엔티티를 동일 표기로 반복 연결</li>
+              <li>ChatGPT / Perplexity가 요약 가능한 정의문(Definition) 배치</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc-pillar" id="pillar-03">
+          <div class="svc-pillar-head">
+            <span class="svc-pillar-num">03</span>
+            <div>
+              <h2>메타 &amp; 시맨틱 헤딩(Heading) 재설계</h2>
+              <p>메타 데이터와 H1~H6 태그 계층 구조를 정밀 교정하여 검색 로봇의 문서 이해도를 극대화합니다.</p>
+            </div>
+            <span class="svc-impact">문서 이해도 · 수집 품질 향상</span>
+          </div>
+          <ul class="svc-bullets">
+            <li>메타 타이틀 / 디스크립션 / OG 태그 최적화</li>
+            <li>H1-H6 헤딩 태그의 논리적 시맨틱 계층 교정</li>
+            <li>Canonical URL 및 중복 URL 구조 정돈</li>
+          </ul>
+          <div class="svc-code-block">
+            <div class="svc-code-label">올바른 H1~H3 시맨틱 HTML 구조 예시</div>
+            <pre><code>&lt;article&gt;
+  &lt;h1&gt;SEO · GEO 통합 최적화 가이드&lt;/h1&gt;
+  &lt;p&gt;검색엔진과 생성형 AI가 동시에 이해하는 문서 구조입니다.&lt;/p&gt;
+
+  &lt;h2&gt;1. 스키마 마크업 설계&lt;/h2&gt;
+  &lt;h3&gt;1-1. Organization 스키마&lt;/h3&gt;
+  &lt;p&gt;브랜드 엔티티를 명확히 정의합니다.&lt;/p&gt;
+
+  &lt;h2&gt;2. GEO 대응 콘텐츠&lt;/h2&gt;
+  &lt;h3&gt;2-1. 질문-답변 블록&lt;/h3&gt;
+  &lt;p&gt;AI가 인용하기 쉬운 짧은 정의문을 제공합니다.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="svc-pillar" id="pillar-04">
+          <div class="svc-pillar-head">
+            <span class="svc-pillar-num">04</span>
+            <div>
+              <h2>AI 자동 진단 &amp; 리포트 (SEO Inspector)</h2>
+              <p>웹사이트의 SEO 점수, 스키마 누락 요소, 성능 병목 구간을 AI 엔진이 실시간 진단합니다.</p>
+            </div>
+            <span class="svc-impact">진단 자동화 · 개선 속도 가속</span>
+          </div>
+          <ul class="svc-bullets">
+            <li>스키마 오류 및 누락 태그 자동 탐지</li>
+            <li>Core Web Vitals (LCP, CLS) 성능 분석</li>
+            <li>개선안 및 자동 수정(Auto-Fix) 가이드 제공</li>
+          </ul>
+          <div class="svc-extra">
+            <h3>AI 자동 진단 · 실시간 모니터링 체크리스트</h3>
+            <ul>
+              <li>메타 / Canonical / robots 누락 여부</li>
+              <li>JSON-LD 문법 오류 및 필수 속성 검증</li>
+              <li>LCP · CLS · INP 임계값 초과 여부</li>
+              <li>모바일 렌더링 · 접근성 기본 점검</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc-pillar" id="pillar-05">
+          <div class="svc-pillar-head">
+            <span class="svc-pillar-num">05</span>
+            <div>
+              <h2>검색 리치 결과(Rich Results) &amp; CTR 개선</h2>
+              <p>검색 결과 창에 가격, 평점, FAQ, 작성자 정보 등을 확장 노출하여 클릭 유입률을 극대화합니다.</p>
+            </div>
+            <span class="svc-impact">CTR +45% 상승</span>
+          </div>
+          <ul class="svc-bullets">
+            <li>구글 리치 스니펫(Rich Snippets) 노출 유도</li>
+            <li>동적 FAQ / 리뷰 / 제품 스키마 바인딩</li>
+            <li>동일 검색 순위 대비 클릭률(CTR) 가속화</li>
+          </ul>
+          <div class="svc-compare" aria-label="리치 결과 노출 전후 비교">
+            <div class="svc-compare-card">
+              <em>Before</em>
+              <strong>일반 검색 결과</strong>
+              <p>타이틀 · 설명만 노출되어 시선 점유율이 낮습니다.</p>
+            </div>
+            <div class="svc-compare-card is-after">
+              <em>After</em>
+              <strong>확장 리치 스니펫</strong>
+              <p>FAQ · 평점 · 작성자 정보가 함께 노출되어 클릭을 유도합니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc-pillar" id="pillar-06">
+          <div class="svc-pillar-head">
+            <span class="svc-pillar-num">06</span>
+            <div>
+              <h2>SEO 연속성 보장 &amp; 웹 성능 최적화</h2>
+              <p>사이트 개편 및 리뉴얼 시 기존 검색 순위 손실을 방지하고, 로딩 속도를 최적화합니다.</p>
+            </div>
+            <span class="svc-impact">순위 보존 · 속도 개선</span>
+          </div>
+          <ul class="svc-bullets">
+            <li>301 리다이렉트 및 리뉴얼 SEO 연속성 유지</li>
+            <li>LCP/CLS 개선을 위한 이미지 및 스크립트 경량화</li>
+            <li>구글 Search Console &amp; 네이버 서치어드바이저 수집 연동</li>
+          </ul>
+          <div class="svc-extra">
+            <h3>301 마이그레이션 · 백링크 자산 보존 프로세스</h3>
+            <ul>
+              <li>구 URL → 신 URL 매핑 테이블 구축</li>
+              <li>우선순위 백링크 경로 301 일괄 적용</li>
+              <li>Search Console에서 색인·리다이렉트 상태 모니터링</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc-pillar" id="pillar-07">
+          <div class="svc-pillar-head">
+            <span class="svc-pillar-num">07</span>
+            <div>
+              <h2>E-E-A-T (경험·전문성·권위성·신뢰성) 신뢰도 라벨링 <span class="svc-new">NEW</span></h2>
+              <p>AI 및 검색엔진이 브랜드의 전문성과 작성자의 신뢰성을 측정하도록 E-E-A-T 구조를 완성합니다.</p>
+            </div>
+            <span class="svc-impact">브랜드 Trust Score 가속</span>
+          </div>
+          <ul class="svc-bullets">
+            <li>대표자 및 전문가(Person) 스키마 데이터 체계화</li>
+            <li>공식 인증, 수상 내역, 저작권, 발행기관(Organization) 연결</li>
+            <li>AI 로봇의 브랜드 신뢰 스코어(Trust Score) 가속화</li>
+          </ul>
+          <div class="svc-code-block">
+            <div class="svc-code-label">Person + Organization 신뢰 연결 예시</div>
+            <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "홍길동",
+  "jobTitle": "SEO · GEO 총괄",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "REDUE",
+    "url": "https://example.com"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/example"
+  ]
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="svc-pillar" id="pillar-08">
+          <div class="svc-pillar-head">
+            <span class="svc-pillar-num">08</span>
+            <div>
+              <h2>Core Web Vitals (웹 핵심 지표) 정밀 튜닝 <span class="svc-new">NEW</span></h2>
+              <p>로딩 속도(LCP), 시각적 안정성(CLS), 상호작용성(INP)을 개선하여 구글 성능 스코어를 상위 1%로 끌어올립니다.</p>
+            </div>
+            <span class="svc-impact">Lighthouse Performance 95+</span>
+          </div>
+          <ul class="svc-bullets">
+            <li>이미지 Next-Gen 포맷(WebP/AVIF) 자동 전환 및 Lazy Loading</li>
+            <li>렌더링 차단 스크립트(Render-Blocking CSS/JS) 최적화</li>
+            <li>Google Lighthouse Performance 95점 이상 달성 보장</li>
+          </ul>
+          <div class="svc-extra">
+            <h3>성능 튜닝 체크포인트</h3>
+            <ul>
+              <li>LCP 대상 이미지 우선 로드 · preload</li>
+              <li>CLS 유발 광고/임베드 영역 예약 공간 확보</li>
+              <li>INP 개선을 위한 메인 스레드 작업 분할</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="svc-cta">
+      <div class="container svc-cta-inner">
+        <div>
+          <p class="landing-eyebrow">무료 진단</p>
+          <h2>사이트 SEO · 스키마 무상 진단을 받아보세요</h2>
+          <p>URL만 남겨 주시면 스키마 누락, 메타 이슈, Core Web Vitals 병목을 빠르게 점검해 드립니다.</p>
+        </div>
+        <div class="svc-cta-actions">
+          <a href="/#contact" class="rd-btn rd-btn-primary">무상 진단 신청</a>
+          <a href="/#diagnose" class="rd-btn rd-btn-line">지금 진단하기 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div class="site-footer-brand">
+        <strong class="rd-brand-logo"><span class="rd-brand-name">REDUE</span> <span class="rd-brand-accent">AI SEO &amp; GEO</span></strong>
+        <p>Schema.org 구조화 데이터 시맨틱 설계부터 GEO(생성형 AI 검색) 대응까지 지원하는 웹 솔루션</p>
+        <p class="site-footer-meta">검색엔진 상위 노출 · AI 검색 인용 · Schema 시맨틱 설계</p>
+      </div>
+      <div class="site-footer-right">
+        <nav class="site-footer-nav" aria-label="푸터 메뉴">
+          <a href="/about-seo-geo">소개</a>
+          <a href="/services">핵심기술</a>
+          <a href="/portfolio">포트폴리오</a>
+          <a href="/project.html">프로젝트</a>
+          <a href="/#diagnose">진단하기</a>
+          <a href="/#contact" class="site-footer-contact-btn">문의하기</a>
+        </nav>
+        <div class="site-footer-copy">
+          <small>Copyright © REDUE. All rights reserved.</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

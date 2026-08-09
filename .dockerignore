@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.env
+.env.local
+.git
+.gitignore
+.cursor
+storage
+*.db
+*.log
+.DS_Store
+Thumbs.db
+coverage
+.vscode
+terminals
+agent-transcripts
+개발순서.txt

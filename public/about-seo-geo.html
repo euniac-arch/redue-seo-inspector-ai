@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script>
+    (function () {
+      try {
+        if (!localStorage.getItem('redue_theme_stripe_v1')) { localStorage.setItem('theme', 'light'); localStorage.setItem('redue_theme', 'light'); localStorage.setItem('rd-theme', 'light'); localStorage.setItem('redue_theme_stripe_v1', '1'); }
+        var saved = localStorage.getItem('theme') || localStorage.getItem('redue_theme') || localStorage.getItem('rd-theme') || 'light';
+        var isDark = saved === 'dark';
+        var r = document.documentElement;
+        r.classList.toggle('dark', isDark);
+        r.classList.toggle('dark-mode', isDark);
+        r.classList.toggle('light-mode', !isDark);
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDUE AI SEO & GEO — 검색엔진 및 AI 검색 통합 최적화</title>
+  <meta name="description" content="구글·네이버 SEO 상위 노출, ChatGPT·Gemini GEO 최적화, Schema.org 구조화 데이터 시맨틱 설계 전문 REDUE AI SEO & GEO" />
+  <meta property="og:title" content="REDUE AI SEO & GEO — 검색엔진 및 AI 검색 통합 최적화" />
+  <meta property="og:description" content="구글·네이버 SEO 상위 노출, ChatGPT·Gemini GEO 최적화, Schema.org 구조화 데이터 시맨틱 설계 전문 REDUE AI SEO & GEO" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="about-guide">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo rd-brand-logo" aria-label="REDUE AI SEO & GEO"><span class="rd-brand-name">REDUE</span> <span class="rd-brand-accent">AI SEO &amp; <span class="rd-brand-geo">GEO<span class="schema-badge" aria-hidden="true">SCHEMA</span></span></span></a>
+      <nav class="nav-menu" aria-label="주메뉴">
+        <a href="/#diagnose">진단하기</a>
+        <a href="/about-seo-geo" class="active">소개</a>
+        <a href="/services">핵심기술</a>
+        <a href="/portfolio">포트폴리오</a>
+        <a href="/project.html">프로젝트</a>
+        <a href="/#contact">문의하기</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="테마 변경">
+          <span class="icon-sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span class="icon-moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+        <span id="api-status" class="status-badge">API 확인 중...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero" id="seo-geo">
+      <div class="container">
+        <a href="/" class="guide-back">← 메인으로 돌아가기</a>
+        <p class="landing-eyebrow">SEO(검색엔진 최적화) + GEO</p>
+        <h1 class="guide-hero-title">SEO + GEO 최적화</h1>
+        <p class="guide-hero-lead">검색엔진과 AI 검색까지 동시에 대응하는 차세대 홈페이지 구축</p>
+        <p class="guide-hero-desc rd-fade-up">
+          기존 SEO(검색엔진 최적화)뿐 아니라 ChatGPT, Gemini, Claude, Perplexity 등
+          생성형 AI가 신뢰하고 추천하기 쉬운 GEO(생성형 AI 검색 최적화)까지 함께 적용합니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="seo-geo-compare">
+      <div class="container">
+        <div class="landing-section-head rd-fade-up">
+          <p class="landing-eyebrow">비교 안내</p>
+          <h2 class="landing-h2">SEO와 GEO, 동시에 설계합니다</h2>
+          <p class="landing-lead">검색엔진 유입과 AI 추천 노출을 하나의 구조로 연결합니다.</p>
+        </div>
+        <div class="guide-compare-grid">
+          <article class="guide-compare-card guide-compare-card--after rd-fade-up">
+            <span class="guide-pillar-tag">카드 01</span>
+            <h3>SEO(검색엔진 최적화)</h3>
+            <ul>
+              <li>Google 검색 최적화</li>
+              <li>Bing 검색 최적화</li>
+              <li>네이버 검색 대응</li>
+              <li>검색 순위 향상</li>
+              <li>유기적 방문자 증가</li>
+              <li>리치 스니펫 지원</li>
+            </ul>
+          </article>
+          <article class="guide-compare-card guide-compare-card--after rd-fade-up">
+            <span class="guide-pillar-tag">카드 02</span>
+            <h3>GEO(생성형 AI 검색 최적화)</h3>
+            <ul>
+              <li>ChatGPT 검색 대응</li>
+              <li>Gemini 검색 대응</li>
+              <li>Claude 검색 대응</li>
+              <li>AI 추천 노출 최적화</li>
+              <li>AI 인용 가능성 향상</li>
+              <li>브랜드 신뢰도 향상</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="schema">
+      <div class="container">
+        <div class="landing-section-head rd-fade-up">
+          <p class="landing-eyebrow">Schema(구조화 데이터)</p>
+          <h2 class="landing-h2">Schema.org 구조화 데이터</h2>
+          <p class="landing-lead">
+            검색엔진과 AI가 홈페이지의 정보를 정확하게 이해할 수 있도록 구조화 데이터를 적용합니다.
+          </p>
+        </div>
+        <div class="guide-schema-grid">
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>Organization</h3>
+            <p>기업·브랜드 정보를 엔티티로 정의해 검색·AI가 조직을 정확히 인식합니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>LocalBusiness</h3>
+            <p>지역 비즈니스 정보로 로컬 검색과 지도·AI 추천 노출을 강화합니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>Service</h3>
+            <p>제공하는 서비스 범위와 특징을 구조화해 의도 검색 매칭을 높입니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>Product</h3>
+            <p>제품명·가격·재고 등을 라벨링해 리치 결과와 구매 전환을 유도합니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>Article</h3>
+            <p>콘텐츠 작성자·발행일·주제를 명확히 해 검색·AI 인용 품질을 높입니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>FAQ</h3>
+            <p>자주 묻는 질문을 FAQ 스키마로 노출해 검색 지면을 확장합니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>Review</h3>
+            <p>평점·리뷰를 구조화해 신뢰 신호와 CTR을 동시에 끌어올립니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>Breadcrumb</h3>
+            <p>사이트 계층을 빵부스러기로 전달해 크롤링·탐색성을 개선합니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>Person</h3>
+            <p>전문가·대표자 프로필을 엔티티로 연결해 브랜드 권위를 강화합니다.</p>
+          </article>
+          <article class="landing-service rd-fade-up">
+            <span class="landing-service-num" aria-hidden="true">◎</span>
+            <h3>VideoObject</h3>
+            <p>영상 콘텐츠 메타를 구조화해 검색·AI 미디어 이해도를 높입니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="effects">
+      <div class="container">
+        <div class="landing-section-head rd-fade-up">
+          <p class="landing-eyebrow">최적화 성과</p>
+          <h2 class="landing-h2">적용 효과</h2>
+          <p class="landing-lead">검색·AI·브랜드·유입이 한 흐름으로 연결됩니다.</p>
+        </div>
+        <div class="guide-pillar-grid guide-effect-grid">
+          <article class="guide-pillar rd-fade-up">
+            <span class="guide-pillar-tag">①</span>
+            <h3>검색 노출 향상</h3>
+            <p>검색 결과 노출 및 클릭률 향상</p>
+          </article>
+          <article class="guide-pillar rd-fade-up">
+            <span class="guide-pillar-tag">②</span>
+            <h3>AI 추천 가능성 증가</h3>
+            <p>ChatGPT 및 AI 검색 노출 강화</p>
+          </article>
+          <article class="guide-pillar rd-fade-up">
+            <span class="guide-pillar-tag">③</span>
+            <h3>브랜드 신뢰도 향상</h3>
+            <p>회사 정보와 전문성을 명확하게 전달</p>
+          </article>
+          <article class="guide-pillar rd-fade-up">
+            <span class="guide-pillar-tag">④</span>
+            <h3>장기적인 유입 확보</h3>
+            <p>지속적인 검색 및 AI 유입 기반 구축</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="process">
+      <div class="container">
+        <div class="landing-section-head rd-fade-up">
+          <p class="landing-eyebrow">진행 프로세스</p>
+          <h2 class="landing-h2">성장 프로세스</h2>
+          <p class="landing-lead">SEO + GEO 적용이 매출까지 이어지는 흐름입니다.</p>
+        </div>
+        <ol class="guide-flow" aria-label="SEO GEO 성장 프로세스">
+          <li class="guide-flow-item rd-fade-up">
+            <span class="guide-flow-icon" aria-hidden="true">1</span>
+            <strong>SEO + GEO 적용</strong>
+          </li>
+          <li class="guide-flow-item rd-fade-up">
+            <span class="guide-flow-icon" aria-hidden="true">2</span>
+            <strong>검색엔진 및 AI 노출 증가</strong>
+          </li>
+          <li class="guide-flow-item rd-fade-up">
+            <span class="guide-flow-icon" aria-hidden="true">3</span>
+            <strong>홈페이지 방문 증가</strong>
+          </li>
+          <li class="guide-flow-item rd-fade-up">
+            <span class="guide-flow-icon" aria-hidden="true">4</span>
+            <strong>문의 증가</strong>
+          </li>
+          <li class="guide-flow-item rd-fade-up">
+            <span class="guide-flow-icon" aria-hidden="true">5</span>
+            <strong>계약 증가</strong>
+          </li>
+          <li class="guide-flow-item rd-fade-up">
+            <span class="guide-flow-icon" aria-hidden="true">6</span>
+            <strong>매출 증가</strong>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="landing-section" id="includes">
+      <div class="container">
+        <div class="landing-section-head rd-fade-up">
+          <p class="landing-eyebrow">포함 범위</p>
+          <h2 class="landing-h2">포함 서비스</h2>
+          <p class="landing-lead">검색·AI·성능·운영까지 한 번에 구성합니다.</p>
+        </div>
+        <ul class="guide-include-list">
+          <li class="rd-fade-up">기술 SEO(Technical SEO)</li>
+          <li class="rd-fade-up">GEO(생성형 AI 검색) 최적화</li>
+          <li class="rd-fade-up">Schema.org 구조화 데이터</li>
+          <li class="rd-fade-up">AI 친화적 콘텐츠 구조</li>
+          <li class="rd-fade-up">Core Web Vitals(웹 핵심 지표) 최적화</li>
+          <li class="rd-fade-up">모바일 최적화</li>
+          <li class="rd-fade-up">Google Search Console 연동</li>
+          <li class="rd-fade-up">Bing Webmaster 연동</li>
+          <li class="rd-fade-up">Sitemap / Robots 설정</li>
+          <li class="rd-fade-up">FAQ 및 Article 스키마 적용</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guide-cta-band" id="guide-cta">
+      <div class="container guide-cta-inner rd-fade-up">
+        <h2>SEO를 넘어 AI가 추천하는 홈페이지를 구축하세요.</h2>
+        <p>검색엔진과 생성형 AI 시대에 맞는 홈페이지를 설계하여 더 많은 방문과 문의를 만들어드립니다.</p>
+        <a href="/#contact" class="rd-btn rd-btn-primary">상담 문의하기</a>
+        <a href="/portfolio" class="rd-btn rd-btn-line">포트폴리오 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div class="site-footer-brand">
+        <strong class="rd-brand-logo"><span class="rd-brand-name">REDUE</span> <span class="rd-brand-accent">AI SEO &amp; GEO</span></strong>
+        <p>Schema.org 구조화 데이터 시맨틱 설계부터 GEO(생성형 AI 검색) 대응까지 지원하는 웹 솔루션</p>
+        <p class="site-footer-meta">검색엔진 상위 노출 · AI 검색 인용 · Schema 시맨틱 설계</p>
+      </div>
+      <div class="site-footer-right">
+        <nav class="site-footer-nav" aria-label="푸터 메뉴">
+          <a href="/about-seo-geo">소개</a>
+          <a href="/services">핵심기술</a>
+          <a href="/portfolio">포트폴리오</a>
+          <a href="/project.html">프로젝트</a>
+          <a href="/#diagnose">진단하기</a>
+          <a href="/#contact" class="site-footer-contact-btn">문의하기</a>
+        </nav>
+        <div class="site-footer-copy">
+          <small>Copyright © Redue All rights reserved.</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

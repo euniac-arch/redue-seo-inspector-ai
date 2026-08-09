@@ -1,0 +1,919 @@
+
+
+
+# REDUE SEO Inspector AI
+## AI SEO Operating System
+
+---
+
+# 프로젝트 비전
+
+REDUE SEO Inspector AI는 단순한 SEO 검사기가 아니다.
+
+URL 하나만 입력하면
+
+AI가
+
+✔ SEO 진단
+
+✔ 기술 SEO 분석
+
+✔ AI 검색엔진 최적화
+
+✔ 수정 방법 제안
+
+✔ CMS별 코드 생성
+
+✔ 파일 자동 수정
+
+✔ Git Patch 생성
+
+✔ PDF 보고서 생성
+
+✔ 고객 제안서 생성
+
+✔ 견적 생성
+
+✔ 경쟁사 분석
+
+✔ 지속적인 SEO 모니터링
+
+까지 수행하는
+
+국내 최초 수준의
+
+AI SEO 운영 플랫폼(AI SEO Operating System)을 목표로 개발한다.
+
+---
+
+# 핵심 목표
+
+사용자는
+
+URL 하나만 입력한다.
+
+↓
+
+10초 이내 분석
+
+↓
+
+SEO 점수
+
+↓
+
+AI 문제 분석
+
+↓
+
+수정 우선순위
+
+↓
+
+CMS별 코드 생성
+
+↓
+
+PDF
+
+↓
+
+Excel
+
+↓
+
+재검사
+
+↓
+
+전후 비교
+
+↓
+
+지속적인 SEO 모니터링
+
+---
+
+# 핵심 철학
+
+기존 SEO 프로그램은
+
+"문제를 알려준다."
+
+REDUE SEO Inspector AI는
+
+"문제를 해결한다."
+
+---
+
+# 핵심 기능
+
+## 1
+
+SEO 자동 진단
+
+분석 항목
+
+HTTPS
+
+SSL
+
+Redirect
+
+Canonical
+
+Meta
+
+Description
+
+Title
+
+H태그
+
+OpenGraph
+
+Twitter Card
+
+Schema
+
+Product
+
+Organization
+
+Offer
+
+FAQ
+
+Breadcrumb
+
+Article
+
+NewsArticle
+
+Review
+
+AggregateRating
+
+VideoObject
+
+ImageObject
+
+LocalBusiness
+
+Service
+
+hreflang
+
+robots
+
+sitemap
+
+Indexability
+
+Broken Link
+
+Status Code
+
+Performance
+
+Core Web Vitals
+
+LCP
+
+CLS
+
+INP
+
+Accessibility
+
+Best Practices
+
+PWA
+
+Mobile
+
+Dark Mode
+
+AI Crawlers
+
+AI Visibility
+
+Google
+
+Bing
+
+---
+
+## 2
+
+SEO 점수
+
+100점 만점
+
+보안
+
+SEO
+
+Meta
+
+Schema
+
+성능
+
+이미지
+
+AI 검색
+
+카테고리별 점수
+
+원형 Gauge
+
+Radar Chart
+
+Bar Chart
+
+---
+
+## 3
+
+AI 문제 분석
+
+각 항목
+
+PASS
+
+WARNING
+
+FAIL
+
+판정
+
+AI 설명
+
+검색엔진 영향
+
+심각도
+
+예상 작업시간
+
+예상 효과
+
+자동 작성
+
+---
+
+## 4
+
+AI 수정 방법
+
+문제마다
+
+왜 수정해야 하는지
+
+AI 설명
+
+↓
+
+수정 코드 생성
+
+↓
+
+복사 버튼
+
+---
+
+## 5
+
+CMS별 수정 코드
+
+지원
+
+Cafe24
+
+그누보드
+
+WordPress
+
+React
+
+Next.js
+
+Vue
+
+Laravel
+
+Spring
+
+ASP.NET
+
+PHP
+
+Node
+
+각 CMS마다
+
+파일 위치
+
+삽입 위치
+
+예시 코드
+
+자동 생성
+
+---
+
+## 6
+
+파일 업로드 수정
+
+head.php
+
+tail.php
+
+index.php
+
+functions.php
+
+layout.php
+
+업로드
+
+↓
+
+AI 수정
+
+↓
+
+수정 완료 파일 다운로드
+
+---
+
+## 7
+
+Git Patch 생성
+
+수정 전
+
+↓
+
+Diff 생성
+
+↓
+
+Patch 생성
+
+↓
+
+Commit Message 생성
+
+↓
+
+GitHub Pull Request 생성 준비
+
+---
+
+## 8
+
+AI 보고서
+
+PDF
+
+Excel
+
+고객 제출용
+
+REDUE 로고
+
+표
+
+색상
+
+차트
+
+우선순위
+
+AI 총평
+
+자동 생성
+
+---
+
+## 9
+
+재검사
+
+수정 완료
+
+↓
+
+재분석
+
+↓
+
+점수 비교
+
+↓
+
+향상률 표시
+
+↓
+
+Before / After Report
+
+---
+
+## 10
+
+SEO Dashboard
+
+최근 분석
+
+최근 수정
+
+평균 점수
+
+문제 TOP10
+
+최근 사이트
+
+---
+
+# ★★★ V2 기능 ★★★
+
+## 경쟁사 비교
+
+사용자
+
+내 사이트 입력
+
+↓
+
+경쟁사 입력
+
+최대 10개
+
+↓
+
+자동 비교
+
+SEO 점수
+
+Meta
+
+Schema
+
+속도
+
+CWV
+
+AI Visibility
+
+AI Summary
+
+↓
+
+AI가
+
+왜 경쟁사가 상위인지
+
+분석
+
+↓
+
+차트
+
+표
+
+PDF 생성
+
+---
+
+## AI 검색 노출 점수
+
+새로운 점수
+
+AI Visibility Score
+
+ChatGPT
+
+Google AI Overview
+
+Perplexity
+
+Claude
+
+Gemini
+
+AI 검색엔진에서
+
+얼마나 인용될 가능성이 높은지
+
+점수화
+
+예)
+
+SEO
+
+92
+
+AI Visibility
+
+61
+
+↓
+
+AI가
+
+왜 AI 검색에 불리한지 설명
+
+↓
+
+개선방법 자동 생성
+
+---
+
+## Git 스타일 Patch
+
+수정 코드가 아니라
+
+실제 Patch 생성
+
+예)
+
+@@
+
++ canonical
+
++ schema
+
++ meta
+
+↓
+
+개발자가
+
+바로 적용 가능
+
+---
+
+## SEO 모니터링
+
+사이트 등록
+
+↓
+
+매주 자동 분석
+
+↓
+
+점수 변화
+
+↓
+
+새 문제 발견
+
+↓
+
+PDF 자동 생성
+
+↓
+
+메일 발송
+
+↓
+
+변경점 표시
+
+---
+
+## SEO Health Timeline
+
+점수 변화
+
+그래프
+
+7일
+
+30일
+
+90일
+
+1년
+
+자동 기록
+
+---
+
+## 알림 시스템
+
+새로운 문제 발견
+
+↓
+
+이메일
+
+↓
+
+Slack
+
+↓
+
+Discord
+
+↓
+
+Telegram
+
+↓
+
+카카오톡(향후)
+
+알림
+
+---
+
+## 경쟁사 모니터링
+
+경쟁사
+
+SEO 점수 변화
+
+↓
+
+새 Schema 추가
+
+↓
+
+속도 향상
+
+↓
+
+AI 검색 대응 변화
+
+↓
+
+자동 감시
+
+---
+
+## AI 견적 생성
+
+분석 결과 기반
+
+자동 견적
+
+예)
+
+Canonical
+
+20분
+
+Schema
+
+2시간
+
+CWV
+
+4시간
+
+robots
+
+10분
+
+총 예상 작업
+
+7시간
+
+예상 견적
+
+자동 계산
+
+PDF 생성
+
+---
+
+## AI 제안서
+
+웹에이전시용
+
+고객 제출용
+
+자동 생성
+
+포함 내용
+
+현재 문제
+
+개선안
+
+예상 효과
+
+예상 기간
+
+예상 비용
+
+ROI
+
+검색 노출 증가 예상
+
+PDF
+
+PPT
+
+생성
+
+---
+
+## AI 작업관리
+
+Checklist
+
+☐ HTTPS
+
+☐ Schema
+
+☐ robots
+
+☐ sitemap
+
+☐ Canonical
+
+☐ Meta
+
+☐ CWV
+
+↓
+
+완료 체크
+
+↓
+
+재검사
+
+↓
+
+자동 점수 갱신
+
+---
+
+## AI 프로젝트 관리
+
+고객별 프로젝트
+
+담당자
+
+진행률
+
+분석일
+
+완료일
+
+재검사
+
+보고서
+
+견적
+
+모두 저장
+
+---
+
+## SaaS 기능
+
+회원가입
+
+로그인
+
+Stripe 결제(향후)
+
+구독제
+
+Free
+
+Basic
+
+Pro
+
+Agency
+
+관리자 페이지
+
+사용량 제한
+
+분석 횟수 제한
+
+API Key 관리
+
+---
+
+## 최종 목표
+
+REDUE SEO Inspector AI는
+
+Semrush
+
+Ahrefs
+
+Lighthouse
+
+PageSpeed
+
+Screaming Frog
+
+Google Search Console
+
+ChatGPT
+
+Claude
+
+Gemini
+
+의 장점을 통합한
+
+국내 최고의
+
+AI SEO 운영 플랫폼을 목표로 개발한다.
+
+철학은 단순하다.
+
+"문제를 발견하는 AI가 아니라
+
+문제를 해결하는 AI"
+
+"보고서만 만드는 서비스가 아니라
+
+실제 고객 작업까지 끝내는 플랫폼"
+
+"웹에이전시가 매일 사용하는 AI 업무 도구"
+
+를 만드는 것이 최종 목표이다.
+
+============================================
+
+REDUE-SEO-INSPECTOR-AI/
+
+README.md
+PRD.md
+ROADMAP.md
+UI_GUIDE.md
+DATABASE.md
+API_SPEC.md
+AI_ENGINE.md
+SEO_ENGINE.md
+CMS_ENGINE.md
+PATCH_ENGINE.md
+REPORT_ENGINE.md
+MONITORING_ENGINE.md
+AUTH.md
+PAYMENT.md
+TODO.md
+CHANGELOG.md
+
+===============================
+
+docs/
+README.md
+PRD.md
+ROADMAP.md
+UI_GUIDE.md
+DATABASE.md
+API_SPEC.md
+AUTH.md
+TODO.md
+CHANGELOG.md
+
+engines/
+
+seo/
+HTTPS.md
+Canonical.md
+Schema.md
+OpenGraph.md
+Meta.md
+Robots.md
+Sitemap.md
+CoreWebVitals.md
+AIVisibility.md
+...
+
+cms/
+Cafe24.md
+Gnuboard.md
+WordPress.md
+React.md
+Next.md
+Laravel.md
+
+patch/
+Patch.md
+GitHub.md
+Diff.md
+
+report/
+PDF.md
+Excel.md
+PPT.md
+
+
+
+=============================== REDUE-SEO-INSPECTOR-AI를 개별적으로 만들어서 cursor.com 에 전달할 예정인데  각 .md 파일 상세하게 개별작성가능할까?
