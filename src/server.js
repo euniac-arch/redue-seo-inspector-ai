@@ -5,13 +5,39 @@ const cors = require('cors');
 const path = require('path');
 const { requireAdminPage } = require('./middleware/adminAuth');
 
+/** Env var guards — log missing keys so Vercel/local misconfig is visible in logs */
+(function guardEnvVars() {
+  const keys = [
+    'OPENAI_API_KEY',
+    'ANTHROPIC_API_KEY',
+    'ADMIN_PASSWORD',
+    'ADMIN_SESSION_SECRET',
+    'SMTP_HOST',
+    'SMTP_USER',
+    'SMTP_PASS',
+  ];
+  for (const key of keys) {
+    if (!process.env[key]) {
+      console.warn(`[Env] ${key} is not set — related features may be limited or unavailable.`);
+    }
+  }
+  if (!process.env.OPENAI_API_KEY && !process.env.ANTHROPIC_API_KEY) {
+    console.warn(
+      '[Env] Neither OPENAI_API_KEY nor ANTHROPIC_API_KEY is configured. AI features will use rule-based fallbacks.'
+    );
+  }
+})();
+
 const app = express();
 const ADMIN_UI_DIR = path.join(__dirname, 'admin-ui');
 
+/** CORS: allow all Origins (incl. Vercel preview/production domains) */
 app.use(
   cors({
     origin: true,
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
     exposedHeaders: [
       'Content-Disposition',
       'X-Proposal-Format',
@@ -31,12 +57,16 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-let db;
+let db = null;
 try {
   db = require('./db/init');
 } catch (err) {
   console.error('[DB] Failed to initialize SQLite database:', err.message);
-  process.exit(1);
+  // Local CLI: hard-fail. Vercel/serverless: soft-fail so health routes can still answer.
+  if (process.env.NODE_ENV !== 'production' && require.main === module) {
+    process.exit(1);
+  }
+  console.warn('[DB] Continuing without database (production/serverless soft-fail).');
 }
 
 app.locals.db = db;
@@ -72,16 +102,35 @@ app.get('/patch/result', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/patch-result.html'));
 });
 
-app.get('/api/v1/health', (_req, res) => {
-  const tables = db
-    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
-    .all()
-    .map((row) => row.name);
+/** Lightweight health probes for Vercel / load balancers */
+function sendOnlineHealth(_req, res) {
+  res.status(200).json({ status: 'online', ok: true });
+}
+app.get('/api/health', sendOnlineHealth);
+app.get('/api/status', sendOnlineHealth);
 
-  res.json({
+app.get('/api/v1/health', (_req, res) => {
+  let tables = [];
+  let database = 'disconnected';
+
+  if (db) {
+    try {
+      tables = db
+        .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
+        .all()
+        .map((row) => row.name);
+      database = 'connected';
+    } catch (err) {
+      console.error('[Health] DB probe failed:', err.message);
+      database = 'error';
+    }
+  }
+
+  res.status(200).json({
     status: 'ok',
+    ok: true,
     service: 'REDUE SEO Inspector AI',
-    database: 'connected',
+    database,
     tables,
     timestamp: new Date().toISOString(),
   });
@@ -188,8 +237,12 @@ async function startServer() {
   }
 }
 
-if (require.main === module) {
-  startServer();
+/** Local only — skip app.listen on Vercel (NODE_ENV=production) serverless */
+if (process.env.NODE_ENV !== 'production') {
+  if (require.main === module) {
+    startServer();
+  }
 }
 
+/** Vercel Serverless / require() consumers */
 module.exports = app;
