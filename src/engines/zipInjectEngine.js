@@ -19,12 +19,13 @@ const { analyzePage, applySuggestions } = require('./autoInjectHead');
 const { generateSeoTags, buildFallbackSuggestions } = require('./seoAutoGenerator');
 const { recoverBrokenHtml } = require('./codeRecoveryEngine');
 
-const STORAGE_DIR = path.join(__dirname, '../../storage');
+const { getStorageDir, ensureDir } = require('../utils/paths');
+const STORAGE_DIR = getStorageDir();
 const BACKUPS_DIR = path.join(STORAGE_DIR, 'backups');
 const EXPORTS_DIR = path.join(STORAGE_DIR, 'exports');
 
 for (const dir of [BACKUPS_DIR, EXPORTS_DIR]) {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  ensureDir(dir);
 }
 
 function formatTimestamp(date = new Date()) {

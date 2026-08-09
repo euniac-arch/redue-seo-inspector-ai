@@ -5,13 +5,13 @@ const {
   getProjectCategoryLabel,
   isValidProjectCategory,
 } = require('../constants/projectCategories');
-const { captureProjectThumbnail } = require('../services/thumbnailService');
 
 const router = express.Router();
 
 function errorResponse(res, status, code, message) {
   return res.status(status).json({
     error: true,
+    ok: false,
     code,
     message,
     timestamp: new Date().toISOString(),
@@ -19,7 +19,7 @@ function errorResponse(res, status, code, message) {
 }
 
 function getDb(req) {
-  return req.app.locals.db;
+  return req.app.locals.db || null;
 }
 
 function mapProjectRow(row) {
@@ -32,16 +32,33 @@ function mapProjectRow(row) {
   };
 }
 
-router.get('/', (req, res) => {
-  const db = getDb(req);
-  const categoryParam = req.query.category;
-  const filterCategory = categoryParam
-    ? normalizeProjectCategory(categoryParam, { allowAll: true })
-    : 'ALL';
+function emptyListPayload(filterCategory = 'ALL', warning) {
+  return {
+    projects: [],
+    recentAudits: [],
+    categoryFilter: filterCategory,
+    ...(warning ? { warning } : {}),
+    timestamp: new Date().toISOString(),
+  };
+}
 
-  let projects = db
-    .prepare(
-      `SELECT
+router.get('/', (req, res) => {
+  try {
+    const db = getDb(req);
+    const categoryParam = req.query.category;
+    const filterCategory = categoryParam
+      ? normalizeProjectCategory(categoryParam, { allowAll: true })
+      : 'ALL';
+
+    if (!db) {
+      return res.status(200).json(
+        emptyListPayload(filterCategory, 'Database unavailable on this runtime')
+      );
+    }
+
+    let projects = db
+      .prepare(
+        `SELECT
         p.id, p.name, p.target_url AS targetUrl, p.cms_type AS cmsType,
         p.category AS category, p.created_at AS createdAt, p.thumbnail_url AS thumbnailUrl,
         (SELECT COUNT(*) FROM audits WHERE project_id = p.id) AS auditCount,
@@ -54,17 +71,17 @@ router.get('/', (req, res) => {
         (SELECT id FROM audits WHERE project_id = p.id ORDER BY created_at DESC LIMIT 1) AS latestAuditId
        FROM projects p
        ORDER BY p.created_at DESC`
-    )
-    .all()
-    .map(mapProjectRow);
+      )
+      .all()
+      .map(mapProjectRow);
 
-  if (filterCategory !== 'ALL') {
-    projects = projects.filter((p) => p.category === filterCategory);
-  }
+    if (filterCategory !== 'ALL') {
+      projects = projects.filter((p) => p.category === filterCategory);
+    }
 
-  const recentAudits = db
-    .prepare(
-      `SELECT
+    const recentAudits = db
+      .prepare(
+        `SELECT
         a.id AS auditId, a.project_id AS projectId, a.target_url AS targetUrl,
         a.status, a.overall_score AS overallScore, a.created_at AS createdAt,
         a.meta_score AS metaScore, a.schema_score AS schemaScore,
@@ -78,120 +95,165 @@ router.get('/', (req, res) => {
        LEFT JOIN projects p ON p.id = a.project_id
        ORDER BY a.created_at DESC
        LIMIT 500`
-    )
-    .all()
-    .map((row) => {
-      const category = normalizeProjectCategory(row.category);
-      let lcp = null;
-      let cls = null;
-      try {
-        const parsed = row.rawJson ? JSON.parse(row.rawJson) : null;
-        const metrics = parsed?.raw?.cwvMetrics || {};
-        if (Number.isFinite(Number(metrics.lcp))) {
-          lcp = `${(Number(metrics.lcp) / 1000).toFixed(2)}s`;
+      )
+      .all()
+      .map((row) => {
+        const category = normalizeProjectCategory(row.category);
+        let lcp = null;
+        let cls = null;
+        try {
+          const parsed = row.rawJson ? JSON.parse(row.rawJson) : null;
+          const metrics = parsed?.raw?.cwvMetrics || {};
+          if (Number.isFinite(Number(metrics.lcp))) {
+            lcp = `${(Number(metrics.lcp) / 1000).toFixed(2)}s`;
+          }
+          if (Number.isFinite(Number(metrics.cls))) {
+            cls = Number(metrics.cls).toFixed(3);
+          }
+        } catch {
+          // ignore malformed raw_json
         }
-        if (Number.isFinite(Number(metrics.cls))) {
-          cls = Number(metrics.cls).toFixed(3);
-        }
-      } catch {
-        // ignore malformed raw_json
-      }
-      // rawJson은 용량이 크므로 클라이언트 응답에서 제외
-      const { rawJson: _rawJson, ...rest } = row;
-      return {
-        ...rest,
-        category,
-        categoryLabel: getProjectCategoryLabel(category),
-        lcp,
-        cls,
-      };
-    });
+        const { rawJson: _rawJson, ...rest } = row;
+        return {
+          ...rest,
+          category,
+          categoryLabel: getProjectCategoryLabel(category),
+          lcp,
+          cls,
+        };
+      });
 
-  return res.json({ projects, recentAudits, categoryFilter: filterCategory });
+    return res.status(200).json({
+      projects,
+      recentAudits,
+      categoryFilter: filterCategory,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.error('[projectRoutes] GET / failed:', err);
+    return res.status(500).json({
+      error: true,
+      ok: false,
+      code: 'PROJECTS_LIST_FAILED',
+      message: err.message || '프로젝트 목록 조회에 실패했습니다.',
+      projects: [],
+      recentAudits: [],
+      timestamp: new Date().toISOString(),
+    });
+  }
 });
 
 router.post('/', (req, res) => {
-  const db = getDb(req);
-  const { name, targetUrl, cmsType = 'UNKNOWN', category } = req.body || {};
+  try {
+    const db = getDb(req);
+    if (!db) {
+      return errorResponse(res, 503, 'DB_UNAVAILABLE', 'Database is unavailable on this runtime.');
+    }
 
-  if (!name || !targetUrl) {
-    return errorResponse(res, 400, 'MISSING_FIELDS', 'name과 targetUrl은 필수입니다.');
-  }
+    const { name, targetUrl, cmsType = 'UNKNOWN', category } = req.body || {};
 
-  if (!isValidProjectCategory(category)) {
-    return errorResponse(
-      res,
-      400,
-      'INVALID_CATEGORY',
-      'category는 MEDICAL, CORPORATE, COMMERCE, PUBLIC, SOLUTIONS 중 하나여야 합니다.'
-    );
-  }
+    if (!name || !targetUrl) {
+      return errorResponse(res, 400, 'MISSING_FIELDS', 'name과 targetUrl은 필수입니다.');
+    }
 
-  const normalizedCategory = normalizeProjectCategory(category);
-  const id = randomUUID();
-  db.prepare(
-    `INSERT INTO projects (id, name, target_url, cms_type, category) VALUES (?, ?, ?, ?, ?)`
-  ).run(id, name.trim(), targetUrl.trim(), cmsType, normalizedCategory);
+    if (!isValidProjectCategory(category)) {
+      return errorResponse(
+        res,
+        400,
+        'INVALID_CATEGORY',
+        'category는 MEDICAL, CORPORATE, COMMERCE, PUBLIC, SOLUTIONS 중 하나여야 합니다.'
+      );
+    }
 
-  const project = db
-    .prepare(
-      `SELECT id, name, target_url AS targetUrl, cms_type AS cmsType,
+    const normalizedCategory = normalizeProjectCategory(category);
+    const id = randomUUID();
+    db.prepare(
+      `INSERT INTO projects (id, name, target_url, cms_type, category) VALUES (?, ?, ?, ?, ?)`
+    ).run(id, name.trim(), targetUrl.trim(), cmsType, normalizedCategory);
+
+    const project = db
+      .prepare(
+        `SELECT id, name, target_url AS targetUrl, cms_type AS cmsType,
               category AS category, created_at AS createdAt
        FROM projects WHERE id = ?`
-    )
-    .get(id);
+      )
+      .get(id);
 
-  // 메인 화면 썸네일 캡쳐는 API 응답을 지연시키지 않도록 백그라운드에서 비동기(fire-and-forget)로 실행한다.
-  // 실패하더라도 캡쳐 서비스 내부에서 예외를 처리하므로 프로젝트 생성 응답에는 영향을 주지 않는다.
-  captureProjectThumbnail(db, id, project.targetUrl).catch((err) => {
-    console.error(`[projectRoutes] 썸네일 캡쳐 백그라운드 실행 중 예기치 않은 오류: projectId=${id}`, err);
-  });
+    // Lazy-load Playwright thumbnail service so boot never depends on it
+    try {
+      const { captureProjectThumbnail } = require('../services/thumbnailService');
+      captureProjectThumbnail(db, id, project.targetUrl).catch((err) => {
+        console.error(
+          `[projectRoutes] 썸네일 캡쳐 백그라운드 실행 중 예기치 않은 오류: projectId=${id}`,
+          err
+        );
+      });
+    } catch (err) {
+      console.warn('[projectRoutes] thumbnailService unavailable:', err.message);
+    }
 
-  return res.status(201).json(mapProjectRow(project));
+    return res.status(201).json(mapProjectRow(project));
+  } catch (err) {
+    console.error('[projectRoutes] POST / failed:', err);
+    return errorResponse(
+      res,
+      500,
+      'PROJECT_CREATE_FAILED',
+      err.message || '프로젝트 생성에 실패했습니다.'
+    );
+  }
 });
 
-/**
- * 프로젝트 썸네일(사이트 캡쳐 이미지) URL 등록/수정
- * 자동 캡쳐(Microlink)가 안되는 사이트(SSL 인증서 오류, 호스팅 측 봇 차단 등)에
- * 직접 캡쳐한 이미지 경로를 등록해 포트폴리오 카드에서 우선 사용하도록 한다.
- * body: { thumbnailUrl: string }
- */
 router.patch('/:projectId/thumbnail', (req, res) => {
-  const db = getDb(req);
-  const { projectId } = req.params;
-  const { thumbnailUrl } = req.body || {};
+  try {
+    const db = getDb(req);
+    if (!db) {
+      return errorResponse(res, 503, 'DB_UNAVAILABLE', 'Database is unavailable on this runtime.');
+    }
 
-  const project = db.prepare('SELECT id FROM projects WHERE id = ?').get(projectId);
-  if (!project) {
-    return errorResponse(res, 404, 'PROJECT_NOT_FOUND', '프로젝트를 찾을 수 없습니다.');
-  }
+    const { projectId } = req.params;
+    const { thumbnailUrl } = req.body || {};
 
-  const value = typeof thumbnailUrl === 'string' ? thumbnailUrl.trim() : '';
-  db.prepare('UPDATE projects SET thumbnail_url = ? WHERE id = ?').run(value || null, projectId);
+    const project = db.prepare('SELECT id FROM projects WHERE id = ?').get(projectId);
+    if (!project) {
+      return errorResponse(res, 404, 'PROJECT_NOT_FOUND', '프로젝트를 찾을 수 없습니다.');
+    }
 
-  const updated = db
-    .prepare(
-      `SELECT id, name, target_url AS targetUrl, cms_type AS cmsType,
+    const value = typeof thumbnailUrl === 'string' ? thumbnailUrl.trim() : '';
+    db.prepare('UPDATE projects SET thumbnail_url = ? WHERE id = ?').run(value || null, projectId);
+
+    const updated = db
+      .prepare(
+        `SELECT id, name, target_url AS targetUrl, cms_type AS cmsType,
               category AS category, created_at AS createdAt, thumbnail_url AS thumbnailUrl
        FROM projects WHERE id = ?`
-    )
-    .get(projectId);
+      )
+      .get(projectId);
 
-  return res.json(mapProjectRow(updated));
+    return res.status(200).json(mapProjectRow(updated));
+  } catch (err) {
+    console.error('[projectRoutes] PATCH thumbnail failed:', err);
+    return errorResponse(
+      res,
+      500,
+      'PROJECT_THUMBNAIL_FAILED',
+      err.message || '썸네일 업데이트에 실패했습니다.'
+    );
+  }
 });
 
-/**
- * 프로젝트 일괄/전체 삭제 (연관 audits는 FK CASCADE)
- * body: { ids?: string[], all?: boolean }
- */
 router.post('/bulk-delete', (req, res) => {
-  const db = getDb(req);
-  const { ids, all } = req.body || {};
-
   try {
+    const db = getDb(req);
+    if (!db) {
+      return errorResponse(res, 503, 'DB_UNAVAILABLE', 'Database is unavailable on this runtime.');
+    }
+
+    const { ids, all } = req.body || {};
+
     if (all === true) {
       const info = db.prepare('DELETE FROM projects').run();
-      return res.json({ ok: true, deleted: info.changes, all: true });
+      return res.status(200).json({ ok: true, deleted: info.changes, all: true });
     }
 
     const list = Array.isArray(ids)
@@ -208,8 +270,9 @@ router.post('/bulk-delete', (req, res) => {
       return n;
     })(list);
 
-    return res.json({ ok: true, deleted, ids: list, all: false });
+    return res.status(200).json({ ok: true, deleted, ids: list, all: false });
   } catch (err) {
+    console.error('[projectRoutes] bulk-delete failed:', err);
     return errorResponse(
       res,
       500,
@@ -220,31 +283,52 @@ router.post('/bulk-delete', (req, res) => {
 });
 
 router.get('/:projectId/audits', (req, res) => {
-  const db = getDb(req);
-  const { projectId } = req.params;
+  try {
+    const db = getDb(req);
+    if (!db) {
+      return res.status(200).json({
+        project: null,
+        audits: [],
+        warning: 'Database unavailable on this runtime',
+        timestamp: new Date().toISOString(),
+      });
+    }
 
-  const project = db
-    .prepare(
-      `SELECT id, name, category FROM projects WHERE id = ?`
-    )
-    .get(projectId);
-  if (!project) {
-    return errorResponse(res, 404, 'PROJECT_NOT_FOUND', '프로젝트를 찾을 수 없습니다.');
-  }
+    const { projectId } = req.params;
 
-  const audits = db
-    .prepare(
-      `SELECT id AS auditId, target_url AS targetUrl, status,
+    const project = db
+      .prepare(`SELECT id, name, category FROM projects WHERE id = ?`)
+      .get(projectId);
+    if (!project) {
+      return errorResponse(res, 404, 'PROJECT_NOT_FOUND', '프로젝트를 찾을 수 없습니다.');
+    }
+
+    const audits = db
+      .prepare(
+        `SELECT id AS auditId, target_url AS targetUrl, status,
               overall_score AS overallScore, created_at AS createdAt
        FROM audits WHERE project_id = ?
        ORDER BY created_at DESC`
-    )
-    .all(projectId);
+      )
+      .all(projectId);
 
-  return res.json({
-    project: mapProjectRow(project),
-    audits,
-  });
+    return res.status(200).json({
+      project: mapProjectRow(project),
+      audits,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.error('[projectRoutes] GET audits failed:', err);
+    return res.status(500).json({
+      error: true,
+      ok: false,
+      code: 'PROJECT_AUDITS_FAILED',
+      message: err.message || '프로젝트 진단 목록 조회에 실패했습니다.',
+      project: null,
+      audits: [],
+      timestamp: new Date().toISOString(),
+    });
+  }
 });
 
 module.exports = router;

@@ -30,8 +30,9 @@ const {
   stripReduePhpSeoInjections,
 } = require('./seoHeadRewriter');
 
-const UPLOADS_DIR = path.join(__dirname, '../../storage/uploads');
-const PATCHES_DIR = path.join(__dirname, '../../storage/patches');
+const { getStorageDir, ensureDir } = require('../utils/paths');
+const UPLOADS_DIR = path.join(getStorageDir(), 'uploads');
+const PATCHES_DIR = path.join(getStorageDir(), 'patches');
 
 const SEO_RELATED_NAMES = new Set([
   'head.php',

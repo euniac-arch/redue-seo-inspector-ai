@@ -1,26 +1,30 @@
-const Database = require('better-sqlite3');
+/**
+ * SQLite bootstrap — safe for Vercel (/tmp) and local (process.cwd()/storage).
+ * Never throws: exports null when DB cannot be opened.
+ */
 const path = require('path');
-const fs = require('fs');
+const { getStorageDir, ensureDir } = require('../utils/paths');
 
-const storageDir = path.join(__dirname, '../../storage');
-const uploadsDir = path.join(storageDir, 'uploads');
-const reportsDir = path.join(storageDir, 'reports');
-const patchesDir = path.join(storageDir, 'patches');
-const backupsDir = path.join(storageDir, 'backups');
-const exportsDir = path.join(storageDir, 'exports');
+let db = null;
 
-for (const dir of [storageDir, uploadsDir, reportsDir, patchesDir, backupsDir, exportsDir]) {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+try {
+  const Database = require('better-sqlite3');
+  const storageDir = getStorageDir();
+  const uploadsDir = path.join(storageDir, 'uploads');
+  const reportsDir = path.join(storageDir, 'reports');
+  const patchesDir = path.join(storageDir, 'patches');
+  const backupsDir = path.join(storageDir, 'backups');
+  const exportsDir = path.join(storageDir, 'exports');
+
+  for (const dir of [storageDir, uploadsDir, reportsDir, patchesDir, backupsDir, exportsDir]) {
+    ensureDir(dir);
   }
-}
 
-const dbPath = path.join(storageDir, 'redue_seo.db');
-const db = new Database(dbPath);
+  const dbPath = path.join(storageDir, 'redue_seo.db');
+  db = new Database(dbPath);
+  db.pragma('foreign_keys = ON');
 
-db.pragma('foreign_keys = ON');
-
-db.exec(`
+  db.exec(`
   CREATE TABLE IF NOT EXISTS projects (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
@@ -128,45 +132,59 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_contacts_created_at ON contacts(created_at);
 `);
 
-// 기존 DB 마이그레이션: projects.category 컬럼 추가 + 미지정 값 Fallback
-(function migrateProjectsCategory() {
-  const {
-    DEFAULT_PROJECT_CATEGORY,
-    normalizeProjectCategory,
-  } = require('../constants/projectCategories');
+  // 기존 DB 마이그레이션: projects.category
+  (function migrateProjectsCategory() {
+    try {
+      const {
+        DEFAULT_PROJECT_CATEGORY,
+        normalizeProjectCategory,
+      } = require('../constants/projectCategories');
 
-  const cols = db.prepare('PRAGMA table_info(projects)').all().map((c) => c.name);
-  if (!cols.includes('category')) {
-    db.exec(
-      `ALTER TABLE projects ADD COLUMN category TEXT DEFAULT '${DEFAULT_PROJECT_CATEGORY}'`
-    );
-  }
+      const cols = db.prepare('PRAGMA table_info(projects)').all().map((c) => c.name);
+      if (!cols.includes('category')) {
+        db.exec(
+          `ALTER TABLE projects ADD COLUMN category TEXT DEFAULT '${DEFAULT_PROJECT_CATEGORY}'`
+        );
+      }
 
-  db.prepare(
-    `UPDATE projects
-     SET category = ?
-     WHERE category IS NULL OR TRIM(category) = ''`
-  ).run(DEFAULT_PROJECT_CATEGORY);
+      db.prepare(
+        `UPDATE projects
+         SET category = ?
+         WHERE category IS NULL OR TRIM(category) = ''`
+      ).run(DEFAULT_PROJECT_CATEGORY);
 
-  const rows = db.prepare('SELECT id, category FROM projects').all();
-  const update = db.prepare('UPDATE projects SET category = ? WHERE id = ?');
-  const normalize = db.transaction((list) => {
-    for (const row of list) {
-      const next = normalizeProjectCategory(row.category);
-      if (next !== row.category) update.run(next, row.id);
+      const rows = db.prepare('SELECT id, category FROM projects').all();
+      const update = db.prepare('UPDATE projects SET category = ? WHERE id = ?');
+      const normalize = db.transaction((list) => {
+        for (const row of list) {
+          const next = normalizeProjectCategory(row.category);
+          if (next !== row.category) update.run(next, row.id);
+        }
+      });
+      normalize(rows);
+
+      db.exec('CREATE INDEX IF NOT EXISTS idx_projects_category ON projects(category)');
+    } catch (err) {
+      console.warn('[DB] category migration skipped:', err.message);
     }
-  });
-  normalize(rows);
+  })();
 
-  db.exec('CREATE INDEX IF NOT EXISTS idx_projects_category ON projects(category)');
-})();
+  // 기존 DB 마이그레이션: projects.thumbnail_url
+  (function migrateProjectsThumbnailUrl() {
+    try {
+      const cols = db.prepare('PRAGMA table_info(projects)').all().map((c) => c.name);
+      if (!cols.includes('thumbnail_url')) {
+        db.exec('ALTER TABLE projects ADD COLUMN thumbnail_url TEXT');
+      }
+    } catch (err) {
+      console.warn('[DB] thumbnail_url migration skipped:', err.message);
+    }
+  })();
 
-// 기존 DB 마이그레이션: projects.thumbnail_url 컬럼 추가 (포트폴리오 카드 썸네일 수동 등록용)
-(function migrateProjectsThumbnailUrl() {
-  const cols = db.prepare('PRAGMA table_info(projects)').all().map((c) => c.name);
-  if (!cols.includes('thumbnail_url')) {
-    db.exec('ALTER TABLE projects ADD COLUMN thumbnail_url TEXT');
-  }
-})();
+  console.log('[DB] SQLite ready at', dbPath);
+} catch (err) {
+  console.error('[DB] Failed to initialize SQLite database:', err.message);
+  db = null;
+}
 
 module.exports = db;

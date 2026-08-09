@@ -11,16 +11,14 @@
 
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
+const { getPublicDir, ensureDir } = require('../utils/paths');
 
-const THUMBS_DIR = path.join(__dirname, '../../public/img/portfolio-thumbs');
+const THUMBS_DIR = path.join(getPublicDir(), 'img', 'portfolio-thumbs');
 const VIEWPORT = { width: 1280, height: 800 };
 const NAV_TIMEOUT_MS = 20000;
 
 function ensureThumbsDir() {
-  if (!fs.existsSync(THUMBS_DIR)) {
-    fs.mkdirSync(THUMBS_DIR, { recursive: true });
-  }
+  ensureDir(THUMBS_DIR);
 }
 
 function normalizeTargetUrl(url) {
@@ -37,6 +35,13 @@ function normalizeTargetUrl(url) {
  * networkidle을 우선 시도하고, 타임아웃 시 domcontentloaded로 fallback 한다.
  */
 async function captureScreenshot(targetUrl, outputPath) {
+  let chromium;
+  try {
+    ({ chromium } = require('playwright'));
+  } catch (err) {
+    throw new Error(`Playwright unavailable: ${err.message}`);
+  }
+
   const browser = await chromium.launch({ headless: true });
 
   try {
@@ -53,9 +58,7 @@ async function captureScreenshot(targetUrl, outputPath) {
         waitUntil: 'networkidle',
         timeout: NAV_TIMEOUT_MS,
       });
-    } catch (navErr) {
-      // networkidle 타임아웃(광고/추적 스크립트로 계속 요청이 발생하는 사이트 등) 시
-      // domcontentloaded 기준으로 재시도하여 캡쳐 자체는 성공시킨다.
+    } catch (_navErr) {
       await page.goto(targetUrl, {
         waitUntil: 'domcontentloaded',
         timeout: NAV_TIMEOUT_MS,
@@ -69,21 +72,12 @@ async function captureScreenshot(targetUrl, outputPath) {
   }
 }
 
-/**
- * projects.thumbnail_url 컬럼을 갱신한다.
- */
 function updateThumbnailUrl(db, projectId, thumbnailUrl) {
   db.prepare('UPDATE projects SET thumbnail_url = ? WHERE id = ?').run(thumbnailUrl, projectId);
 }
 
 /**
  * 신규 프로젝트의 메인 화면을 캡쳐하고 DB를 갱신하는 백그라운드 작업 진입점.
- * 호출부에서는 await 하지 않고 fire-and-forget 형태로 실행해야 한다.
- * 내부에서 발생하는 모든 오류는 삼켜지며(swallow) 로그만 남긴다.
- *
- * @param {object} db - better-sqlite3 DB 인스턴스
- * @param {string} projectId - 프로젝트 ID
- * @param {string} targetUrl - 캡쳐 대상 사이트 URL
  */
 async function captureProjectThumbnail(db, projectId, targetUrl) {
   try {

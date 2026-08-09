@@ -47,7 +47,8 @@ const {
 const { attachCmsCodesToIssues } = require('./cmsCodeGenerator');
 const { isZip, formatTimestamp, sanitizeBaseName, BACKUPS_DIR, EXPORTS_DIR } = require('./zipInjectEngine');
 
-const STORAGE_DIR = path.join(__dirname, '../../storage');
+const { getStorageDir, ensureDir } = require('../utils/paths');
+const STORAGE_DIR = getStorageDir();
 const UPLOADS_DIR = path.join(STORAGE_DIR, 'uploads');
 const PATCHES_DIR = path.join(STORAGE_DIR, 'patches');
 
@@ -60,7 +61,7 @@ const AI_GENERATE_TIMEOUT_MS = 35000;
 const INJECT_CONCURRENCY = 2;
 
 for (const dir of [UPLOADS_DIR, PATCHES_DIR, BACKUPS_DIR, EXPORTS_DIR]) {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  ensureDir(dir);
 }
 
 function nowLogTime() {

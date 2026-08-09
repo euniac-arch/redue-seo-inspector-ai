@@ -32,8 +32,9 @@ const {
 const { detectCmsFromTree, resolveCmsType, toCanonicalCmsType, selectMasterLayoutTargets } = require('./cmsAutoDetector');
 const { processSourceEntry } = require('./localAutoInjectEngine');
 
-const BACKUPS_DIR = path.join(__dirname, '../../storage/backups');
-const PATCHES_DIR = path.join(__dirname, '../../storage/patches');
+const { getStorageDir, ensureDir } = require('../utils/paths');
+const BACKUPS_DIR = path.join(getStorageDir(), 'backups');
+const PATCHES_DIR = path.join(getStorageDir(), 'patches');
 
 const STEPS = {
   CONNECT: 'connect',

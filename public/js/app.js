@@ -533,7 +533,9 @@ async function checkApiHealth() {
     const res = await fetch(`${API_BASE}/health`);
     if (!res.ok) throw new Error('offline');
     const data = await res.json();
-    badge.textContent = data.status === 'ok' ? '● API 연결됨' : '● API 오류';
+    const online =
+      data.ok === true || data.status === 'online' || data.status === 'ok';
+    badge.textContent = online ? '● API 연결됨' : '● API 오류';
     badge.classList.remove('offline');
   } catch {
     badge.textContent = '● API 오프라인';

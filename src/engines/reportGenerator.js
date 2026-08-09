@@ -7,18 +7,21 @@ const fs = require('fs');
 const path = require('path');
 const { randomUUID } = require('crypto');
 const ExcelJS = require('exceljs');
-const { launchBrowser } = require('../utils/playwrightLauncher');
 const { buildDetailedPdfHtml } = require('./pdfReportBuilder');
 const { buildRoiPdfHtml } = require('./roiPdfBuilder');
 const { generateRoiPptxFile } = require('./roiPptxBuilder');
 const { generateClaudeProposalContent } = require('./claudeProposalGenerator');
+const { getStorageDir, ensureDir } = require('../utils/paths');
 
-const REPORTS_DIR = path.join(__dirname, '../../storage/reports');
+const REPORTS_DIR = path.join(getStorageDir(), 'reports');
 
 function ensureReportsDir() {
-  if (!fs.existsSync(REPORTS_DIR)) {
-    fs.mkdirSync(REPORTS_DIR, { recursive: true });
-  }
+  ensureDir(REPORTS_DIR);
+}
+
+function launchBrowser(...args) {
+  const { launchBrowser: launch } = require('../utils/playwrightLauncher');
+  return launch(...args);
 }
 
 function escapeHtml(str) {

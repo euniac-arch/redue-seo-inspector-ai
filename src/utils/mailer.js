@@ -59,7 +59,10 @@ async function sendContactEmail(inquiry) {
 
 function appendMailLog(subject, text, note) {
   try {
-    const logPath = path.join(__dirname, '../../storage/contact-mail.log');
+    const { getStorageDir, ensureDir } = require('./paths');
+    const storageDir = getStorageDir();
+    ensureDir(storageDir);
+    const logPath = path.join(storageDir, 'contact-mail.log');
     const block = [
       `\n===== ${new Date().toISOString()} (${note}) =====`,
       `Subject: ${subject}`,
